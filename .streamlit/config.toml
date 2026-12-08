@@ -1,0 +1,20 @@
+# Safe defaults when the dashboard is started with `streamlit run` from the repo root.
+# `nextrend dashboard` passes the same settings as flags (cli/main.py dashboard_command).
+[server]
+address = "127.0.0.1"
+headless = true
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"

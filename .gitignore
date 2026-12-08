@@ -1,0 +1,42 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data (real collected data never committed by default)
+data/raw/**
+data/processed/**
+data/database/**
+data/validation/**
+data/evaluation/**
+data/fetch-log.txt
+.ci-data/
+!data/**/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Subagent-driven-development scratch workspace
+.superpowers/
+
+# Streamlit secrets never belong in git
+.streamlit/secrets.toml
+
+# Screenshots that show live trending titles (may include people's names): keep local only
+docs/screenshots/01-*
+docs/screenshots/02-*

@@ -1,0 +1,179 @@
+# Search-intent rules, applied to normalised query text (see nextrend.analytics.text).
+# The rule with the LOWEST priority number that matches wins; no match -> "unknown".
+#
+# Priority bands:
+#   10  named_entity_news      (privacy-relevant: wins over everything)
+#   20  media_entertainment
+#   30  local_service
+#   35  information            (commodity/market price lookups only)
+#   38  brand_or_venue         (ร้าน + venue-seeking words, or shop-noun compounds; see below)
+#   40  product_purchase       (needs explicit buying evidence)
+#   50  product_usage
+#   60  information
+#   70  brand_or_venue         (generic "ร้าน"+X fallback; any explicit purchase/usage/
+#                               info/service evidence above takes precedence)
+#
+# Rules use GENERAL Thai/English commerce vocabulary only. Do not add strings that are
+# specific to one product, one export, or one named person (D27, D29).
+#
+# NAMED PEOPLE (D29): there is no name dictionary anywhere. Persons are detected only by
+# generic honorific/kinship prefixes. Honorifics such as คุณ, แม่, พี่, น้อง also occur in
+# non-person phrases (e.g. แม่ค้า, พี่เลี้ยง, น้องหมา), so this label is deliberately
+# conservative and OVER-EXCLUDES: a false "named_entity_news" only removes a query from
+# demand analysis, which is the safer error. Common non-person words are carved out with
+# negative lookaheads (คุณภาพ, คุณสมบัติ, แม่น้ำ, ป้าย, ...); extend those, not the names.
+#
+# Regexes are TOML literal strings ('...') so backslashes are not escaped.
+
+version = "2026-12-r2"
+
+# ---------------------------------------------------------------- 10 named_entity_news
+[[rules]]
+rule_id = "person_honorific"
+label = "named_entity_news"
+priority = 10
+pattern = '(?:คุณ(?!ภาพ|สมบัติ|ค่า|ประโยชน์|ลักษณะ|ธรรม|วุฒิ)|แม่(?!น้ำ|แบบ|พิมพ์|เหล็ก)|พ่อ|พี่|น้อง|ป้า(?!ย)|ลุง|หลวง|เจ๊|เฮีย|อาจารย์)\s?[ก-๙a-z]'
+
+[[rules]]
+rule_id = "person_who_is"
+label = "named_entity_news"
+priority = 10
+pattern = 'คือใคร|ใครคือ|who is\b'
+
+[[rules]]
+rule_id = "news_drama"
+label = "named_entity_news"
+priority = 10
+pattern = 'ดราม่า|ข่าว|แฉ|\bscandal\b|\bbreaking news\b'
+
+# ------------------------------------------------------------ 20 media_entertainment
+[[rules]]
+rule_id = "media_clip"
+label = "media_entertainment"
+priority = 20
+pattern = 'คลิป|\bclips?\b|หลุด|ดูฟรี|ซับไทย|เต็มเรื่อง|\bfull (?:movie|episode|video)\b'
+
+[[rules]]
+rule_id = "media_episode"
+label = "media_entertainment"
+priority = 20
+pattern = 'ตอน\s?\d+|\bep\.?\s?\d+'
+
+[[rules]]
+rule_id = "media_platform"
+label = "media_entertainment"
+priority = 20
+pattern = 'ไลฟ์|\blive\b'
+
+# A platform name alone is not media (e.g. "ซื้อ tiktok shop"); it needs a media word.
+[[rules]]
+rule_id = "media_platform_with_media_word"
+label = "media_entertainment"
+priority = 20
+pattern = '(?:tiktok|ติ๊กต๊อก|youtube|ยูทูบ).*(?:คลิป|ไลฟ์|\blive\b|ดู(?!แล)|\bvideos?\b|วิดีโอ)|(?:คลิป|ไลฟ์|\blive\b|ดู(?!แล)|\bvideos?\b|วิดีโอ).*(?:tiktok|ติ๊กต๊อก|youtube|ยูทูบ)'
+
+# ------------------------------------------------------------------ 30 local_service
+[[rules]]
+rule_id = "service_nearby"
+label = "local_service"
+priority = 30
+pattern = 'ใกล้ฉัน|ใกล้ๆ|ใกล้บ้าน|ใกล้ที่สุด|\bnear me\b|\bnearby\b|\bnear by\b'
+
+[[rules]]
+rule_id = "service_offer"
+label = "local_service"
+priority = 30
+pattern = 'รับทำ|รับจ้าง|บริการ|จอง|ช่าง|\bbooking\b|\bbook a\b|\bservices?\b|\brepair\b|\bplumber\b|\belectrician\b'
+
+[[rules]]
+rule_id = "service_shop_noun"
+label = "local_service"
+priority = 30
+pattern = 'ร้าน(?:ทำเล็บ|ทำผม|ตัดผม|นวด|สปา|เสริมสวย|ซ่อม|ล้างรถ|ซัก|รีด|สัก|แว่น)|ล้างรถ|ล้างแอร์'
+
+# ------------------------------------------------- 35 information (price lookups)
+# Price of a commodity/market noun only (gold, oil, stocks, crypto, FX) is an information
+# lookup, not shopping. "วันนี้" is NOT evidence. Sits above product_purchase (40), but the
+# leading negative lookahead makes it NOT match when explicit buying words (ซื้อ, ผ่อน,
+# สั่ง, ส่งฟรี, buy, order) are present, so those queries fall through to purchase.
+[[rules]]
+rule_id = "info_price_lookup"
+label = "information"
+priority = 35
+pattern = '^(?!.*(?:ซื้อ|ผ่อน|สั่ง|ส่งฟรี|\bbuy\b|\border\b)).*(?:ราคา(?:ทอง|น้ำมัน(?!พืช|หอม|มะพร้าว|ปลา|รำข้าว|มะกอก|นวด|เครื่อง|ทา|หมู|ไก่)|หุ้น(?!ส่วน)|บิทคอยน์|บิตคอยน์|คริปโต|ดอลลาร์|ค่าเงิน(?!เดือน)|อัตราแลกเปลี่ยน)|ค่าเงิน(?!เดือน)|อัตราแลกเปลี่ยน|\b(?:gold|oil|stock|bitcoin) price\b)'
+
+# ------------------------------------------------ 38 brand_or_venue (ร้าน + venue words)
+# D28: "ร้าน..." alone is never purchase or usage. Two rules sit BETWEEN local_service/price
+# lookup (30/35) and product_purchase (40):
+#   venue_seeking   ร้าน + venue-seeking/usage-adjacent words (แนะนำ, ทำเล, ใกล้, เปิด, ที่ไหน...)
+#   venue_compound  shop-noun compounds (ร้านสะดวกซื้อ, ร้านขายยา, ร้านขายของชำ, ร้านค้า, ...)
+# Why they must be above 40: those words contain purchase/usage substrings (สะดวก+ซื้อ,
+# ร้าน+ขาย, ทำเล) that would otherwise be read as buying/usage evidence.
+# Explicit purchase evidence still wins: both rules start with a negative lookahead for
+# purchase words (ราคา, สั่ง, shopee, buy, ...), so "ร้าน X ราคา", "ร้าน X shopee" and
+# "สั่ง ... จากร้าน" fall through to product_purchase. The lookahead's ซื้อ/ขาย are
+# lookbehind-guarded so the compounds ร้านสะดวกซื้อ / ร้านขาย... do not count as evidence.
+[[rules]]
+rule_id = "venue_seeking"
+label = "brand_or_venue"
+priority = 38
+pattern = '^(?!.*(?:(?<!สะดวก)ซื้อ|ราคา|(?<!ร้าน)ขาย|สั่ง|ส่งฟรี|ส่วนลด|คูปอง|พร้อมส่ง|ผ่อน|ของแท้|ถูก(?!ต้อง|ใจ|กัน|ใช้)|โปร(?!แกรม|ตีน|ไฟล์|เจ|เฟ|ดิว|สเต)|shopee|ช้อปปี้|lazada|ลาซาด้า|\b(?:buy|buying|price|prices|pricing|cheap|cheapest|sale|discount|coupon|deal|deals|order|free shipping)\b)).*ร้าน.*(?:แนะนำ|ทำเล|ใกล้|เปิด|ปิด|ที่ไหน|แถว|สาขา|พิกัด|ที่ตั้ง|แผนที่|บรรยากาศ|รีวิว|\breviews?\b|\bopen\b|\bwhere\b|\blocation\b)'
+
+[[rules]]
+rule_id = "venue_compound"
+label = "brand_or_venue"
+priority = 38
+pattern = '^(?!.*(?:(?<!สะดวก)ซื้อ|ราคา|(?<!ร้าน)ขาย|สั่ง|ส่งฟรี|ส่วนลด|คูปอง|พร้อมส่ง|ผ่อน|ของแท้|ถูก(?!ต้อง|ใจ|กัน|ใช้)|โปร(?!แกรม|ตีน|ไฟล์|เจ|เฟ|ดิว|สเต)|shopee|ช้อปปี้|lazada|ลาซาด้า|\b(?:buy|buying|price|prices|pricing|cheap|cheapest|sale|discount|coupon|deal|deals|order|free shipping)\b)).*ร้าน(?:สะดวกซื้อ|ขายยา|ขายของชำ|ขายของ|ขายส่ง|ขายปลีก|ค้า|จำหน่าย)'
+
+# ----------------------------------------------------------------- 40 product_purchase
+[[rules]]
+rule_id = "purchase_th"
+label = "product_purchase"
+priority = 40
+pattern = 'ซื้อ|ราคา|ขาย|สั่ง|ส่งฟรี|ลดราคา|ส่วนลด|คูปอง|พร้อมส่ง|ผ่อน|ของแท้|ถูก(?!ต้อง|ใจ|กัน|ใช้)|โปร(?!แกรม|ตีน|ไฟล์|เจ|เฟ|ดิว|สเต)'
+
+[[rules]]
+rule_id = "purchase_platform"
+label = "product_purchase"
+priority = 40
+pattern = 'shopee|ช้อปปี้|lazada|ลาซาด้า'
+
+[[rules]]
+rule_id = "purchase_en"
+label = "product_purchase"
+priority = 40
+pattern = '\b(?:buy|buying|price|prices|pricing|cheap|cheapest|sale|discount|coupon|deal|deals|order|for sale|free shipping)\b'
+
+# ------------------------------------------------------------------ 50 product_usage
+[[rules]]
+rule_id = "usage_th"
+label = "product_usage"
+priority = 50
+# Bare ทำ/ใช้ are not usage right after ร้าน (ร้านทำ..., ร้านใช้...: a shop name, D28).
+pattern = 'วิธี|สูตร|(?<!ร้าน)ทำ(?!ไม|งาน|เล)|ชง|(?<!ร้าน)ใช้|เมนู|ขั้นตอน|เทคนิค|แนะนำ'
+
+[[rules]]
+rule_id = "usage_en"
+label = "product_usage"
+priority = 50
+pattern = '\bhow to\b|\brecipes?\b|\btutorial\b|\bdiy\b|\bhow do\b|\bways to\b|\bmenu\b|\btips\b'
+
+# ----------------------------------------------------------------------- 60 information
+[[rules]]
+rule_id = "info_th"
+label = "information"
+priority = 60
+pattern = 'คือ|คืออะไร|ประโยชน์|ข้อดี|ข้อเสีย|อันตราย|ผลข้างเคียง|แปลว่า|ความหมาย|ต่างกันอย่างไร'
+
+[[rules]]
+rule_id = "info_en"
+label = "information"
+priority = 60
+pattern = '\bwhat is\b|\bwhat are\b|\bbenefits?\b|\bpros and cons\b|\bside effects?\b|\bmeaning\b|\bdangers?\b|\bvs\b'
+
+# ------------------------------------------------------------------ 70 brand_or_venue
+[[rules]]
+rule_id = "venue_shop_prefix"
+label = "brand_or_venue"
+priority = 70
+pattern = 'ร้าน[ก-๙a-z]'

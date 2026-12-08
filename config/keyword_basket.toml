@@ -1,0 +1,209 @@
+# NexTrend keyword basket: the fixed list of things NexTrend ranks.
+#
+# Each keyword is fetched from Google Trends (Thailand, past 5 years, weekly) in small batches.
+# Every batch also contains the ANCHOR keyword, so all keywords end up on one shared scale:
+# index 100 = the anchor's average weekly interest over the 5 years.
+#
+# Add, remove or move keywords freely. Write them the way Thai people actually type them in
+# Google. A keyword should appear in only one group.
+#
+# Audience (gender / ages) is an ESTIMATE written by the curator from the nature of the product,
+# not something Google measures. The dashboard always labels it "กลุ่มเป้าหมาย (ประมาณการ)".
+#   gender: "female" | "male" | "all"
+#   ages:   any of "13-17", "18-24", "25-34", "35-44", "45-54", "55+"
+
+[meta]
+anchor = "ครีมกันแดด"     # mid-volume, steady keyword; must not change once data is collected
+geo = "TH"
+timeframe = "today 5-y"
+batch_size = 4            # + the anchor = 5, the Google Trends maximum per comparison
+
+[categories]
+products = "สินค้า"
+food = "อาหารและเครื่องดื่ม"
+fashion = "แฟชั่น"
+lifestyle = "กิจกรรมและไลฟ์สไตล์"
+services = "บริการ"
+travel = "ท่องเที่ยว"
+
+# ------------------------------------------------------------------ สินค้า
+[[group]]
+id = "beauty"
+category = "products"
+name = "ความงามและสกินแคร์"
+gender = "female"
+ages = ["18-24", "25-34", "35-44"]
+keywords = ["ครีมกันแดด", "เซรั่ม", "ลิปสติก", "คุชชั่น", "โฟมล้างหน้า", "น้ำหอม", "มาส์กหน้า", "โทนเนอร์", "บลัชออน", "ครีมบำรุงผิว"]
+
+[[group]]
+id = "gadgets"
+category = "products"
+name = "แกดเจ็ตและไอที"
+gender = "all"
+ages = ["18-24", "25-34", "35-44"]
+keywords = ["หูฟังไร้สาย", "สมาร์ทวอทช์", "ไอแพด", "พาวเวอร์แบงค์", "โน๊ตบุ๊ค", "กล้องฟิล์ม", "ลำโพงบลูทูธ", "จอคอม", "คีย์บอร์ด", "มือถือ"]
+
+[[group]]
+id = "home"
+category = "products"
+name = "ของใช้ในบ้าน"
+gender = "all"
+ages = ["25-34", "35-44", "45-54"]
+keywords = ["หม้อทอดไร้น้ำมัน", "เครื่องฟอกอากาศ", "หุ่นยนต์ดูดฝุ่น", "พัดลม", "เครื่องกรองน้ำ", "ที่นอน", "เครื่องชงกาแฟ", "ต้นไม้ในบ้าน", "โซฟา", "แอร์"]
+
+[[group]]
+id = "supplements"
+category = "products"
+name = "อาหารเสริมและสุขภาพ"
+gender = "all"
+ages = ["25-34", "35-44", "45-54", "55+"]
+keywords = ["วิตามินซี", "เวย์โปรตีน", "คอลลาเจน", "น้ำมันปลา", "แมกนีเซียม", "โพรไบโอติก", "กลูต้า", "ไฟเบอร์"]
+
+[[group]]
+id = "collectibles"
+category = "products"
+name = "ของสะสมและของเล่น"
+gender = "all"
+ages = ["13-17", "18-24", "25-34"]
+keywords = ["อาร์ททอย", "ลาบูบู้", "กล่องสุ่ม", "เลโก้", "การ์ดโปเกมอน", "ตุ๊กตา"]
+
+[[group]]
+id = "pets"
+category = "products"
+name = "สัตว์เลี้ยง"
+gender = "all"
+ages = ["18-24", "25-34", "35-44"]
+keywords = ["อาหารแมว", "อาหารสุนัข", "ทรายแมว", "ของเล่นแมว"]
+
+# ------------------------------------------------------------------ อาหารและเครื่องดื่ม
+[[group]]
+id = "drinks"
+category = "food"
+name = "เครื่องดื่ม"
+gender = "all"
+ages = ["13-17", "18-24", "25-34"]
+keywords = ["มัทฉะ", "ชาไทย", "กาแฟ", "โกโก้", "ชานมไข่มุก", "คอมบูชา", "ชาเขียว", "คราฟเบียร์"]
+
+[[group]]
+id = "dishes"
+category = "food"
+name = "ร้านอาหารและเมนูฮิต"
+gender = "all"
+ages = ["18-24", "25-34", "35-44"]
+keywords = ["หมาล่า", "ชาบู", "หมูกระทะ", "บุฟเฟ่ต์", "ไก่ทอดเกาหลี", "ราเมง", "ซูชิ", "บิงซู", "ครัวซองต์", "เค้ก"]
+
+[[group]]
+id = "healthy_food"
+category = "food"
+name = "อาหารสุขภาพ"
+gender = "female"
+ages = ["25-34", "35-44"]
+keywords = ["อาหารคลีน", "คีโต", "โปรตีนบาร์", "กราโนล่า", "สลัด", "นมโอ๊ต"]
+
+# ------------------------------------------------------------------ แฟชั่น
+[[group]]
+id = "clothes"
+category = "fashion"
+name = "เสื้อผ้า"
+gender = "all"
+ages = ["13-17", "18-24", "25-34"]
+keywords = ["เสื้อยืด", "กางเกงยีนส์", "เดรส", "เสื้อเชิ้ต", "เสื้อกันหนาว", "ชุดว่ายน้ำ", "ชุดไทย", "กระโปรง", "เสื้อโปโล"]
+
+[[group]]
+id = "accessories"
+category = "fashion"
+name = "รองเท้าและเครื่องประดับ"
+gender = "all"
+ages = ["18-24", "25-34", "35-44"]
+keywords = ["รองเท้าผ้าใบ", "รองเท้าแตะ", "รองเท้าวิ่ง", "กระเป๋าสะพาย", "กระเป๋าเป้", "หมวก", "แว่นกันแดด", "นาฬิกา"]
+
+# ------------------------------------------------------------------ กิจกรรมและไลฟ์สไตล์
+[[group]]
+id = "sports"
+category = "lifestyle"
+name = "กีฬาและออกกำลังกาย"
+gender = "all"
+ages = ["18-24", "25-34", "35-44"]
+keywords = ["วิ่ง", "เดินป่า", "พิลาทิส", "โยคะ", "ฟิตเนส", "ปั่นจักรยาน", "แบดมินตัน", "พิกเคิลบอล", "มวยไทย", "ว่ายน้ำ", "ปีนผา", "กอล์ฟ", "เทนนิส", "เซิร์ฟสเก็ต"]
+
+[[group]]
+id = "events"
+category = "lifestyle"
+name = "อีเวนต์และกิจกรรมนอกบ้าน"
+gender = "all"
+ages = ["18-24", "25-34"]
+keywords = ["งานวิ่ง", "มาราธอน", "คอนเสิร์ต", "เทศกาลดนตรี", "แคมป์ปิ้ง", "ตกปลา"]
+
+[[group]]
+id = "hobbies"
+category = "lifestyle"
+name = "งานอดิเรก"
+gender = "all"
+ages = ["18-24", "25-34", "35-44"]
+keywords = ["ถ่ายรูป", "ปลูกต้นไม้", "ทำขนม", "บอร์ดเกม", "วาดรูป", "ถักไหมพรม", "ดูดวง", "สายมู"]
+
+# ------------------------------------------------------------------ บริการ
+[[group]]
+id = "learning"
+category = "services"
+name = "การเรียนและคอร์ส"
+gender = "all"
+ages = ["13-17", "18-24", "25-34"]
+keywords = ["เรียนภาษาอังกฤษออนไลน์", "เรียนภาษาจีน", "เรียนภาษาญี่ปุ่น", "คอร์สออนไลน์", "เรียนเขียนโปรแกรม", "ติวสอบ"]
+
+[[group]]
+id = "beauty_services"
+category = "services"
+name = "บริการความงาม"
+gender = "female"
+ages = ["18-24", "25-34", "35-44"]
+keywords = ["ทำเล็บ", "ต่อขนตา", "คลินิกเสริมความงาม", "ฉีดโบท็อกซ์", "ร้านทำผม", "สปา", "นวดไทย"]
+
+[[group]]
+id = "money"
+category = "services"
+name = "การเงินและประกัน"
+gender = "all"
+ages = ["25-34", "35-44", "45-54", "55+"]
+keywords = ["ประกันสุขภาพ", "ประกันรถยนต์", "บัตรเครดิต", "สินเชื่อ", "กองทุน", "หุ้น", "ทองคำ"]
+
+[[group]]
+id = "health_services"
+category = "services"
+name = "บริการสุขภาพ"
+gender = "all"
+ages = ["25-34", "35-44", "45-54", "55+"]
+keywords = ["ตรวจสุขภาพ", "จัดฟัน", "ทันตแพทย์", "กายภาพบำบัด", "จิตแพทย์"]
+
+[[group]]
+id = "home_services"
+category = "services"
+name = "บริการในบ้านและการเดินทาง"
+gender = "all"
+ages = ["25-34", "35-44", "45-54"]
+keywords = ["ล้างแอร์", "แม่บ้านรายวัน", "รถเช่า", "ขนย้าย", "โรงพยาบาลสัตว์"]
+
+# ------------------------------------------------------------------ ท่องเที่ยว
+[[group]]
+id = "domestic"
+category = "travel"
+name = "เที่ยวในประเทศ"
+gender = "all"
+ages = ["18-24", "25-34", "35-44", "45-54"]
+keywords = ["เที่ยวเชียงใหม่", "เที่ยวภูเก็ต", "เที่ยวกระบี่", "เที่ยวหัวหิน", "เที่ยวพัทยา", "เที่ยวเขาใหญ่", "เที่ยวน่าน", "เที่ยวเกาะช้าง", "เที่ยวเกาะสมุย", "เที่ยวปาย", "เที่ยวกาญจนบุรี", "เที่ยวเชียงราย"]
+
+[[group]]
+id = "abroad"
+category = "travel"
+name = "เที่ยวต่างประเทศ"
+gender = "all"
+ages = ["25-34", "35-44", "45-54"]
+keywords = ["เที่ยวญี่ปุ่น", "เที่ยวเกาหลี", "เที่ยวจีน", "เที่ยวเวียดนาม", "เที่ยวไต้หวัน", "เที่ยวยุโรป", "เที่ยวสิงคโปร์", "เที่ยวลาว"]
+
+[[group]]
+id = "travel_booking"
+category = "travel"
+name = "จองและเตรียมเที่ยว"
+gender = "all"
+ages = ["25-34", "35-44", "45-54"]
+keywords = ["ตั๋วเครื่องบิน", "ที่พัก", "ประกันการเดินทาง", "ซิมต่างประเทศ"]

@@ -1,0 +1,102 @@
+# NexTrend feature status registry (D38). Edited by humans only, after genuine-data evidence.
+#
+# Status meanings:
+#   VALIDATED          checked on genuine Thailand data (dated evidence required)
+#   EXPERIMENTAL       works, but its accuracy has not been measured on genuine human-reviewed data
+#   INSUFFICIENT DATA  the method exists but the data cannot support it yet
+#   UNAVAILABLE        not built, not allowed, or switched off
+#
+# Rules enforced in code (src/nextrend/dashboard/features.py):
+#   - VALIDATED needs evidence and evidence_date.
+#   - product_demand_signals / purchase_intent_ranking / opportunity_score can be VALIDATED only with an
+#     [features.<id>.evaluation] table showing a human-labelled, held-out evaluation with precision >= 0.90,
+#     >= 20 gold and >= 20 predicted positives, and >= 3 exports (D27; never lowered).
+#   - revenue_prediction and sales_volume_estimate must stay UNAVAILABLE: Google Trends cannot measure sales.
+#   - tiktok must stay UNAVAILABLE: no permitted collection path (D34).
+#   - Unknown feature ids and malformed values are rejected.
+#   - Passing automated tests never changes a status.
+
+[features.interest_over_time]
+title = "Search interest over time"
+status = "VALIDATED"
+summary = "Google Trends relative interest (0-100 within each export), Thailand only."
+evidence = "M1 live validation 14/14 on genuine Thailand exports; M2 genuine imports of 3 keywords with provenance, geo, idempotency and incomplete-week checks passing (validate-live --analytics 26 pass, 0 fail, 1 skipped; the skip is the human-labelled intent evaluation, so the M2 gate is INCOMPLETE)."
+evidence_date = "2026-12-07"
+
+[features.trend_statistics]
+title = "Baseline, spikes and trend direction"
+status = "EXPERIMENTAL"
+summary = "Per-series median/MAD baseline, robust spikes and an autocorrelation-corrected trend test. Runs on genuine data, but its false-trend rate with the effect-size gate has not been measured."
+evidence = "Computed on 4 genuine series (2026-12-07); readings checked by hand. False-trend rate before the gate: 16-28% on simulated autocorrelated series."
+evidence_date = "2026-12-07"
+
+[features.historical_stitching]
+title = "Historical stitching (overlap method)"
+status = "VALIDATED"
+summary = "Joins two exports of the same keyword only through >= 8 overlapping periods with a consistent ratio; refuses otherwise."
+evidence = "Genuine มัทฉะ pair: 44 shared weeks, median ratio 0.2963, CV 0.0197, independently recomputed from the raw CSVs (2026-12-07). One genuine pair so far; it confirmed agreement but did not extend history."
+evidence_date = "2026-12-07"
+
+[features.search_intent_labels]
+title = "Search intent labels"
+status = "EXPERIMENTAL"
+summary = "Rule-based labels for related queries, shown as counts only. Accuracy has not been measured on human labels; 79% of genuine queries are 'unknown'."
+evidence = "Ruleset 2026-12-r2 on 103 genuine queries: 21% labelled. The only accuracy figure (precision 0.667, n = 3 predicted) uses AI-assigned labels and does not count."
+evidence_date = "2026-12-07"
+
+[features.product_demand_signals]
+title = "Product demand signals"
+status = "UNAVAILABLE"
+summary = "Switched off until a human-labelled, held-out evaluation reaches >= 90% precision (M2 sign-off incomplete)."
+
+[features.purchase_intent_ranking]
+title = "Purchase-intent rankings"
+status = "UNAVAILABLE"
+summary = "Not offered: it would rank keywords by unvalidated intent rules."
+
+[features.opportunity_score]
+title = "Business opportunity scores"
+status = "UNAVAILABLE"
+summary = "Not offered: no validated demand signal exists to base a score on."
+
+[features.revenue_prediction]
+title = "Revenue predictions"
+status = "UNAVAILABLE"
+summary = "Never offered from search data: Google Trends does not measure sales or revenue."
+
+[features.sales_volume_estimate]
+title = "Sales-volume estimates"
+status = "UNAVAILABLE"
+summary = "Never offered from search data: Google Trends indices are relative interest, not sales."
+
+[features.service_demand]
+title = "Service demand signals"
+status = "UNAVAILABLE"
+summary = "No service-demand intent label exists yet; service keywords show search interest only."
+
+[features.age_insights]
+title = "Age-based insights"
+status = "UNAVAILABLE"
+summary = "No genuine demographic dataset is connected. NexTrend never infers age from search data."
+
+[features.trending_now]
+title = "Trending now in Thailand (Google Trends)"
+status = "VALIDATED"
+summary = "Google's published Trending Now list for Thailand via its official RSS feed: topic, feed position, Google's search bucket, start time. Not search volume, sales or a product ranking."
+evidence = "Live fetches of https://trends.google.com/trending/rss?geo=TH on 2026-12-07 stored 2 snapshots of 10 items (20 rows, 11 distinct topics), all fields parsed; refresh from the dashboard button verified in a browser; the 10-minute rate limit was hit live by the CLI; unchanged-payload de-duplication is verified by unit tests only (no unchanged payload has occurred live yet)."
+evidence_date = "2026-12-07"
+
+[features.topic_categories]
+title = "Topic categories (products, services, trends, travel)"
+status = "EXPERIMENTAL"
+summary = "Rule-based category candidates from general Thai/English vocabulary (config/category_taxonomy.toml); Unknown when no rule matches. Accuracy not measured on human-labelled topics."
+
+[features.youtube]
+title = "YouTube"
+status = "UNAVAILABLE"
+summary = "Deferred and disabled (D25); never live-verified."
+
+[features.tiktok]
+title = "TikTok Creative Center"
+status = "UNAVAILABLE"
+summary = "Investigated: no official export or API for Thailand; automated collection is not allowed (D34)."

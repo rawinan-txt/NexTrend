@@ -1,0 +1,61 @@
+# Daily: fetch a slice of the keyword basket from Google Trends and commit the CSV snapshot.
+# Each run does at most 12 batches (~48 keywords); keywords fetched in the last 6 days are
+# skipped, so the whole basket refreshes about once a week. If Google rate-limits the runner
+# (HTTP 429) the run still commits what it got and tomorrow's run continues.
+name: Fetch Google Trends basket
+
+on:
+  schedule:
+    - cron: "23 1 * * *"   # 08:23 Bangkok time, every day
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max batches this run (4 keywords each)"
+        default: "12"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-trends
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXTREND_DATA_DIR: ${{ github.workspace }}/.ci-data
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: uv sync --extra collect
+
+      - name: Resume from the committed snapshot
+        run: uv run nextrend basket load-published
+
+      - name: Fetch
+        # exit code 3 = Google asked us to slow down; keep whatever was fetched
+        continue-on-error: true
+        run: uv run nextrend basket fetch --limit "${{ github.event.inputs.limit || '12' }}"
+
+      - name: Write the snapshot
+        run: uv run nextrend basket publish
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "nextrend-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/published
+          if git diff --cached --quiet; then
+            echo "No new data this run."
+            exit 0
+          fi
+          git commit -m "data: refresh keyword basket ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

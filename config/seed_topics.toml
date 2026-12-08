@@ -1,0 +1,64 @@
+# NexTrend seed topic registry (analyst-defined, editable).
+#
+# These are *starting points for collection*, curated by an analyst. They are NOT a
+# representation of the Thai market and carry no popularity data. Topics discovered from
+# sources are stored separately (dim_topic.origin = 'discovered').
+#
+# Fields: id (stable, ascii), category (products|services|trends|travel), name (English label),
+# aliases_th / aliases_en (exact text used as search keys; original text is preserved).
+
+[[topic]]
+id = "sunscreen"
+category = "products"
+name = "Sunscreen"
+aliases_th = ["ครีมกันแดด", "กันแดด"]
+aliases_en = ["sunscreen"]
+
+[[topic]]
+id = "air_fryer"
+category = "products"
+name = "Air fryer"
+aliases_th = ["หม้อทอดไร้น้ำมัน"]
+aliases_en = ["air fryer"]
+
+[[topic]]
+id = "food_delivery"
+category = "services"
+name = "Food delivery"
+aliases_th = ["สั่งอาหารออนไลน์", "เดลิเวอรี่"]
+aliases_en = ["food delivery"]
+
+[[topic]]
+id = "pet_grooming"
+category = "services"
+name = "Pet grooming"
+aliases_th = ["อาบน้ำตัดขนสุนัข"]
+aliases_en = ["pet grooming"]
+
+[[topic]]
+id = "matcha"
+category = "trends"
+name = "Matcha drinks"
+aliases_th = ["มัทฉะ"]
+aliases_en = ["matcha"]
+
+[[topic]]
+id = "running"
+category = "trends"
+name = "Running / marathon"
+aliases_th = ["วิ่งมาราธอน", "วิ่ง"]
+aliases_en = ["marathon"]
+
+[[topic]]
+id = "chiang_mai"
+category = "travel"
+name = "Chiang Mai"
+aliases_th = ["เที่ยวเชียงใหม่"]
+aliases_en = ["chiang mai trip"]
+
+[[topic]]
+id = "khao_yai"
+category = "travel"
+name = "Khao Yai"
+aliases_th = ["เที่ยวเขาใหญ่"]
+aliases_en = ["khao yai"]

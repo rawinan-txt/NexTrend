@@ -1,0 +1,106 @@
+# Category candidates for discovered trending topics (Products, Services, Trends & interests, Travel).
+# Matched against normalised topic text (nextrend.analytics.text.normalize_query).
+# - EVERY matching category is returned (a topic can be both travel and services); none -> unknown.
+# - General Thai/English vocabulary only: no named people, no one-off terms tuned to a single feed.
+# - Rule-based and unvalidated: shown as "candidates", never as a purchase-demand claim.
+# Regexes are TOML literal strings.
+# Rules see two forms: the normalised text and the published title lowercased (spaces kept), so
+# space-delimited words such as ' พบ ' (Thai "vs") can be matched without matching inside words.
+
+version = "2026-12-c3"
+
+[[rules]]
+rule_id = "products_devices"
+category = "products"
+pattern = 'มือถือ|สมาร์ทโฟน|โทรศัพท์|ไอโฟน|\biphone\b|\bipad\b|\bgalaxy [a-z]?\d|\bgoogle pixel\b|\bpixel \d|แท็บเล็ต|โน้ตบุ๊ก|โน๊ตบุ๊ค|\blaptop\b|\bnotebook\b|หูฟัง|\bairpods\b|สมาร์ทวอทช์|นาฬิกา|กล้อง|ทีวี|\btv\b|ตู้เย็น|แอร์|เครื่องซักผ้า|\bps5\b|\bnintendo\b|\bswitch 2\b|\bxbox\b'
+
+[[rules]]
+rule_id = "products_beauty_fashion"
+category = "products"
+pattern = 'ครีม|เซรั่ม|ลิปสติก|ลิปมัน|น้ำหอม|เครื่องสำอาง|สกินแคร์|\bskincare\b|กันแดด|รองเท้า|กระเป๋า|เสื้อผ้า|เสื้อ|กางเกง|แว่นตา'
+
+[[rules]]
+rule_id = "products_food_vehicle"
+category = "products"
+pattern = 'ขนม|เครื่องดื่ม|กาแฟ|ชานม|มัทฉะ|\bmatcha\b|รถยนต์|รถไฟฟ้า ev|\bev\b|มอเตอร์ไซค์|จักรยาน|ลาบูบู้|\blabubu\b|ตุ๊กตา|ของเล่น'
+
+[[rules]]
+rule_id = "services_finance_telecom"
+category = "services"
+pattern = 'ประกัน|สินเชื่อ|บัตรเครดิต|ธนาคาร|โอนเงิน|เป๋าตัง|ทางรัฐ|พร้อมเพย์|แอป|\bapp\b|อินเทอร์เน็ต|เน็ตบ้าน|ซิมการ์ด|ซิมเทพ|ซิมรายเดือน|ซิมเน็ต|อีซิม|\besim\b|\bsim card\b|โปรเน็ต|\bwifi\b'
+
+[[rules]]
+rule_id = "services_public_registration"
+category = "services"
+pattern = 'ลงทะเบียน|สมัคร|เช็คสิทธิ์|ตรวจสอบสิทธิ์|เงินดิจิทัล|คนละครึ่ง|บัตรสวัสดิการ|เงินเยียวยา|ประกันสังคม|ภาษี|ยื่นภาษี'
+
+[[rules]]
+rule_id = "services_everyday"
+category = "services"
+pattern = 'ร้านอาหาร|เดลิเวอรี่|\bdelivery\b|\bgrab\b|ส่งของ|ขนส่ง|คลินิก|โรงพยาบาล|สปา|นวด|ฟิตเนส|ตัดผม|ทำเล็บ|ร้านซ่อม|ซ่อมรถ|ซ่อมแอร์|ซ่อมมือถือ|ซ่อมคอม|คอร์ส|เรียนออนไลน์|ติวเตอร์|จองตั๋ว|ตั๋ว'
+
+[[rules]]
+rule_id = "travel_places"
+category = "travel"
+pattern = 'เที่ยว|ท่องเที่ยว|(?<!เวิลด์)ทัวร์(?!คอนเสิร์ต)|ทะเล|เกาะ|ชายหาด|น้ำตก|อุทยาน|ภูเขา|ดอย|ตลาดน้ำ|โรงแรม|รีสอร์ท|ที่พัก|เที่ยวบิน|สายการบิน|สนามบิน|วีซ่า|\bvisa\b|\btravel\b|\bhotel\b'
+
+[[rules]]
+rule_id = "travel_provinces"
+category = "travel"
+weak = true
+pattern = 'กรุงเทพ|เชียงใหม่|เชียงราย|ภูเก็ต|กระบี่|พังงา|ชลบุรี|พัทยา|ระยอง|ตราด|เกาะช้าง|หัวหิน|ประจวบ|กาญจนบุรี|อยุธยา|ขอนแก่น|อุดรธานี|โคราช|นครราชสีมา|เขาใหญ่|น่าน|แม่ฮ่องสอน|ปาย|สุโขทัย|หาดใหญ่|สงขลา|สมุย|เกาะพะงัน|เกาะเต่า|ลำปาง|ลำพูน|เพชรบูรณ์|เขาค้อ|ญี่ปุ่น|เกาหลี|ไต้หวัน|ฮ่องกง|สิงคโปร์|เวียดนาม|ลาว|จีน'
+
+[[rules]]
+rule_id = "trends_sport"
+category = "trends"
+pattern = '\bvs\.?\b|ผลบอล|ฟุตบอล|บอลไทย|ไทยลีก|พรีเมียร์ลีก|วอลเลย์บอล|มวย|แบดมินตัน|เทนนิส|โมโตจีพี|\bmotogp\b|\bf1\b|ซีเกมส์|โอลิมปิก|ฟุตซอล|ตารางบอล|ถ่ายทอดสด|\blaliga\b|ลาลีกา|\bpremier league\b|ยูฟ่า|\buefa\b|แชมเปียนส์ลีก'
+
+[[rules]]
+rule_id = "trends_lottery_events"
+category = "trends"
+pattern = 'หวย|สลาก|ลอตเตอรี่|ตรวจหวย|เลขเด็ด|ลอยกระทง|สงกรานต์|ปีใหม่|ตรุษจีน|วันหยุด|วันพ่อ|วันแม่|คอนเสิร์ต|เทศกาล|งานกาชาด|เคาท์ดาวน์'
+
+[[rules]]
+rule_id = "trends_media_weather"
+category = "trends"
+pattern = 'ซีรีส์|ซีรี่ย์|ละคร|หนัง|ภาพยนตร์|อนิเมะ|เกม|\bgame\b|เพลง|พยากรณ์อากาศ|สภาพอากาศ|พายุ|น้ำท่วม|แผ่นดินไหว|ฝุ่น|\bpm2\.5\b|ราคาทอง|ทองคำ|ราคาน้ำมัน|หุ้น|ค่าเงิน|บิทคอยน์|\bbitcoin\b'
+
+[[rules]]
+rule_id = "trends_sport_versus"
+category = "trends"
+pattern = '\sพบ\s'
+
+[[rules]]
+rule_id = "trends_public_affairs"
+category = "trends"
+pattern = 'เลือกตั้ง|นับคะแนน|ผลการเลือกตั้ง|การเมือง|\belection\b'
+
+[[rules]]
+rule_id = "trends_entertainment_events"
+category = "trends"
+pattern = 'ซีซั่น|ตอนจบ|ตอนล่าสุด|ไลฟ์สด|แฟนมีต|เวิลด์ทัวร์|world tour|fan meeting|fanmeeting|concert|ประกาศรางวัล|เวทีประกวด|นางงาม'
+
+[[rules]]
+rule_id = "trends_sport_competition"
+category = "trends"
+pattern = 'ผลการแข่งขัน|นัดชิง|รอบชิง|ชิงแชมป์|ฟุตบอลโลก|world cup|ทีมชาติไทย|ไฮไลท์'
+
+[[rules]]
+rule_id = "trends_weather_extra"
+category = "trends"
+pattern = '\bweather\b|\bforecast\b|ฝนตก|อุณหภูมิ|อากาศหนาว|ลมแรง|คลื่นความร้อน|กรมอุตุ'
+
+[[rules]]
+rule_id = "services_utilities"
+category = "services"
+pattern = 'ค่าไฟ|การไฟฟ้า|ไฟดับ|น้ำประปา|ค่าน้ำ|การประปา|ค่าโทรศัพท์'
+
+[[rules]]
+rule_id = "trends_games_anime"
+category = "trends"
+pattern = '\banime\b|อนิเมะ|\bmanga\b|มังงะ|\bgame\b|\bgames\b|เกมส์|\btier list\b|\besports\b|อีสปอร์ต|\bpatch notes\b'
+
+[[rules]]
+rule_id = "trends_markets"
+category = "trends"
+pattern = 'หุ้น|ราคาน้ำมัน|ค่าเงินบาท|อัตราแลกเปลี่ยน|\bset index\b|\bbitcoin\b|บิตคอยน์'

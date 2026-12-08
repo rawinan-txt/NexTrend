@@ -1,0 +1,6 @@
+# Read only by Streamlit Community Cloud (it also reads a .streamlit folder next to the
+# entrypoint, and those values win over the repo-root config). The repo-root config pins
+# 127.0.0.1 for local safety; the hosted app must listen on all interfaces.
+# Running locally (`nextrend dashboard` or `streamlit run` from the repo root) ignores this file.
+[server]
+address = "0.0.0.0"

@@ -1,0 +1,58 @@
+[project]
+name = "nextrend"
+version = "0.1.0"
+description = "NexTrend — Thailand consumer trend & business opportunity intelligence (Milestone 1: data collection foundation)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.1",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "tzdata>=2024.1",  # zoneinfo data on Windows (YouTube quota day = Pacific Time)
+]
+
+[project.scripts]
+nextrend = "nextrend.cli.main:main"
+
+[project.optional-dependencies]
+dashboard = [
+    "plotly>=5.24",
+    "streamlit>=1.44",
+]
+collect = [
+    "pytrends>=4.9.2",  # keyword basket: Google Trends interest over time (unofficial client)
+]
+
+[dependency-groups]
+dev = [
+    "plotly>=5.24",
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "streamlit>=1.44",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nextrend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+    "S101",  # asserts are fine in tests
+    "E501",  # line length is owned by `ruff format`; long SQL literals are kept intact
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108"]

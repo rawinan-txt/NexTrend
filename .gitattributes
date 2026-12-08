@@ -1,0 +1,2 @@
+# Keep fixture bytes exact (BOMs, line endings matter to parser tests)
+tests/fixtures/*.csv -text
