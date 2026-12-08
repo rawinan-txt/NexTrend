@@ -452,7 +452,10 @@ def test_thai_time_helpers():
 
 
 # ----------------------------------------------------------------------------- ranking (home)
-def test_ranking_without_basket_data_shows_how_to_fetch(empty):
+def test_ranking_without_basket_data_shows_how_to_fetch(empty, monkeypatch):
+    from nextrend.collectors import basket as bk
+
+    monkeypatch.setattr(bk, "PUBLISHED_DIR", empty / "no-published-snapshot")
     at = run("ranking")
     text = rendered_text(at)
     assert "ช่วงนี้คนไทยสนใจอะไร?" in headings(at)

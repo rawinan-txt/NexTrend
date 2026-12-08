@@ -1,6 +1,12 @@
 # NexTrend
 
-**Spot Trends. Find Opportunities.** A local dashboard for discovering what people in Thailand are
+[![Open the live dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://nextrend-5fvspfjofja4kaexhdznl4.streamlit.app/)
+[![Fetch Google Trends basket](https://github.com/rawinan-txt/NexTrend/actions/workflows/fetch-trends.yml/badge.svg)](https://github.com/rawinan-txt/NexTrend/actions/workflows/fetch-trends.yml)
+
+**🔗 ดูเว็บจริง: https://nextrend-5fvspfjofja4kaexhdznl4.streamlit.app/**
+(อัปเดตข้อมูลอัตโนมัติทุกวัน · ถ้าเว็บหลับอยู่ ให้กดปุ่ม "Yes, get this app back up!" แล้วรอสักครู่)
+
+**Spot Trends. Find Opportunities.** A dashboard for discovering what people in Thailand are
 searching for right now, built on genuine, freely available data only.
 
 
