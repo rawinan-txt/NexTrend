@@ -17,12 +17,19 @@ param(
     [int]$Limit = 0
 )
 
-$ErrorActionPreference = "Stop"
+# Not "Stop": Windows PowerShell 5.1 turns any git/uv progress text on stderr into a
+# terminating error when it is redirected, which would abort a perfectly good run.
+$ErrorActionPreference = "Continue"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 $log = Join-Path "data" "fetch-log.txt"
 "`n=== $(Get-Date -Format 'yyyy-MM-dd HH:mm') ===" | Out-File -Append -Encoding utf8 $log
 
 if ($Push) {
+    # make sure the local branch follows GitHub (first run after cloning or linking the remote)
+    git rev-parse --abbrev-ref "@{u}" *> $null
+    if ($LASTEXITCODE -ne 0) {
+        git branch --set-upstream-to=origin/main *> $null
+    }
     git pull --rebase --autostash 2>&1 | Out-File -Append -Encoding utf8 $log
 }
 
