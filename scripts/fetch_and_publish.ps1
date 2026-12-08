@@ -20,6 +20,9 @@ param(
 # Not "Stop": Windows PowerShell 5.1 turns any git/uv progress text on stderr into a
 # terminating error when it is redirected, which would abort a perfectly good run.
 $ErrorActionPreference = "Continue"
+# Show Thai text correctly in the console (Python prints UTF-8)
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$env:PYTHONIOENCODING = "utf-8"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 $log = Join-Path "data" "fetch-log.txt"
 "`n=== $(Get-Date -Format 'yyyy-MM-dd HH:mm') ===" | Out-File -Append -Encoding utf8 $log

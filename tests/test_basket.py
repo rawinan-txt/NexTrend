@@ -127,7 +127,7 @@ def test_rate_limit_stops_the_run(tmp_path, basket):
     db = tmp_path / "t.duckdb"
     f = FakeFetcher(rate_limit_on={"k1"})
     res = bk.run_fetch(_factory(db), basket, f, sleep=lambda s: None, log=lambda m: None)
-    assert res.rate_limited and res.stored == 0 and len(f.calls) == 1
+    assert res.rate_limited and res.stored == 0 and len(f.calls) == 2  # one cooldown retry
     with duckdb.connect(str(db)) as conn:
         assert conn.execute("SELECT status FROM basket_batch").fetchall() == [("rate_limited",)]
         assert bk.latest_series(conn) == {}
@@ -200,3 +200,18 @@ def test_publish_and_load_round_trip(tmp_path, basket):
 
 def test_published_connection_without_files(tmp_path):
     assert bk.published_connection(tmp_path / "nothing") is None
+
+
+def test_rate_limit_retry_succeeds_after_cooldown(tmp_path, basket):
+    class OnceLimited(FakeFetcher):
+        def fetch(self, terms, *, geo, timeframe, gprop):
+            if not self.calls:
+                self.calls.append(list(terms))
+                raise bk.RateLimited("429")
+            return super().fetch(terms, geo=geo, timeframe=timeframe, gprop=gprop)
+
+    slept: list[float] = []
+    db = tmp_path / "t.duckdb"
+    res = bk.run_fetch(_factory(db), basket, OnceLimited(), sleep=slept.append, log=lambda m: None)
+    assert not res.rate_limited and res.stored == 2
+    assert 90.0 in slept

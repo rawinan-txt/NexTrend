@@ -305,7 +305,8 @@ def run_fetch(
     prop: str = "web",
     limit: int | None = None,
     max_age_days: float = 6,
-    delay: tuple[float, float] = (12.0, 25.0),
+    delay: tuple[float, float] = (20.0, 40.0),
+    cooldown: float = 90.0,
     raw_dir: Path | None = None,
     sleep: Callable[[float], None] = time.sleep,
     log: Callable[[str], None] = print,
@@ -334,9 +335,17 @@ def run_fetch(
             sleep(random.uniform(*delay))  # noqa: S311 - polite jitter, not cryptography
         query = [basket.anchor, *terms]
         try:
-            points = fetcher.fetch(
-                query, geo=basket.geo, timeframe=basket.timeframe, gprop=PROPERTIES[prop]
-            )
+            try:
+                points = fetcher.fetch(
+                    query, geo=basket.geo, timeframe=basket.timeframe, gprop=PROPERTIES[prop]
+                )
+            except RateLimited:
+                # Google often lifts a 429 after a minute or two: wait once, then retry.
+                log(f"[{i + 1}/{res.planned}] Google ขอให้พัก (429) รอ {cooldown:.0f} วินาทีแล้วลองใหม่")
+                sleep(cooldown)
+                points = fetcher.fetch(
+                    query, geo=basket.geo, timeframe=basket.timeframe, gprop=PROPERTIES[prop]
+                )
         except RateLimited as exc:
             with conn_factory() as conn:
                 record_failure(conn, basket=basket, prop=prop, terms=terms,
